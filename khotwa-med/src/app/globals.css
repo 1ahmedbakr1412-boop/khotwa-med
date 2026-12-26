@@ -4,10 +4,34 @@
 
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
-html { -webkit-tap-highlight-color: transparent; }
-body { @apply bg-stone-50 text-stone-900 antialiased dark:bg-[#0b1512] dark:text-stone-100; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+
+/* Warm paper light theme with soft brand/sand glows; deep-green dark theme */
+body {
+  background-color: #f6f4ee;
+  background-image:
+    radial-gradient(55rem 28rem at 105% -10%, rgb(44 148 121 / 0.16), transparent 60%),
+    radial-gradient(45rem 24rem at -15% 0%, rgb(232 211 172 / 0.35), transparent 55%),
+    radial-gradient(40rem 30rem at 50% 115%, rgb(44 148 121 / 0.10), transparent 60%);
+  background-attachment: fixed;
+  @apply text-stone-900 antialiased dark:text-stone-100;
+}
+.dark body {
+  background-color: #08110e;
+  background-image:
+    radial-gradient(55rem 28rem at 105% -10%, rgb(44 148 121 / 0.20), transparent 60%),
+    radial-gradient(45rem 24rem at -15% 0%, rgb(24 77 65 / 0.35), transparent 55%);
+}
+
+::selection { background: #b2e4d2; color: #144037; }
+.dark ::selection { background: #1a5f4f; color: #d7f2e8; }
+
+:focus-visible { outline: 2px solid #2c9479; outline-offset: 2px; border-radius: 0.5rem; }
+
 *::-webkit-scrollbar { width: 6px; height: 6px; }
 *::-webkit-scrollbar-thumb { @apply rounded bg-stone-300 dark:bg-stone-700; }
+
+input::placeholder, textarea::placeholder { color: rgb(168 162 158 / 0.9); }
 
 @media print {
   body { background: #fff !important; color: #000 !important; }

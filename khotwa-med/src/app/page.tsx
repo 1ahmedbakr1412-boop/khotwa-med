@@ -241,10 +241,10 @@ export default function Home() {
   ];
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-3xl px-3 pb-28 pt-3 sm:px-4 md:pb-16">
+    <div className="mx-auto min-h-screen w-full max-w-4xl px-3 pb-32 pt-3 sm:px-4 md:pb-16 animate-fade-up">
       {/* Header */}
-      <header className="no-print sticky top-3 z-40 flex items-center gap-2 rounded-2xl border border-stone-200 bg-white/90 px-3 py-2 shadow-sm backdrop-blur dark:border-stone-800 dark:bg-stone-900/90">
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-600 text-white"><GraduationCap size={20} /></div>
+      <header className="no-print sticky top-3 z-40 flex items-center gap-2 rounded-[1.6rem] border border-white/70 bg-white/75 px-3 py-2.5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-[#0d1713]/80">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 via-brand-600 to-emerald-700 text-white shadow-glow ring-1 ring-white/40"><GraduationCap size={20} /></div>
         <div className="min-w-0 leading-tight">
           <p className="truncate font-extrabold">Khotwa Med <span className="text-brand-600" dir="auto">خطوة</span></p>
           <p className="truncate text-[11px] text-stone-500">{aiInfo.mode === "ai" ? `AI: ${aiInfo.provider}` : "Demo AI engine · on-device"} · {data.dailyUsage.count}/30 today{supabaseEnabled() ? " · \u2601\uFE0F Supabase synced" : ""}</p>
@@ -258,14 +258,14 @@ export default function Home() {
       {data.notebooks.length > 0 && (
         <div className="no-print mt-3 flex gap-2 overflow-x-auto pb-1">
           {data.notebooks.map((n) => (
-            <button key={n.id} onClick={() => { setSelNb(n.id); setGuideIdx(0); }} className={`flex shrink-0 items-center gap-2 rounded-full border-2 px-3 py-1.5 text-sm font-semibold ${selNb === n.id ? "border-brand-600 bg-brand-600 text-white" : "border-stone-300 dark:border-stone-700"}`}>
+            <button key={n.id} onClick={() => { setSelNb(n.id); setGuideIdx(0); }} className={`flex shrink-0 items-center gap-2 rounded-full border-2 px-3 py-1.5 text-sm font-semibold ${selNb === n.id ? "border-transparent bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "border-stone-300/90 bg-white/70 shadow-sm backdrop-blur dark:border-white/15 dark:bg-white/5"}`}>
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: selNb === n.id ? "#fff" : n.color }} />{n.title}
             </button>))}
         </div>)}
 
       {/* Desktop tabs */}
-      <nav className="no-print mt-3 hidden gap-2 md:flex">
-        {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold ${tab === t.id ? "bg-brand-600 text-white" : "bg-white dark:bg-stone-900"}`}>{t.icon}{t.label}</button>)}
+      <nav className="no-print mt-3 hidden w-fit gap-1 rounded-full border border-stone-200/80 bg-white/70 p-1 shadow-soft backdrop-blur dark:border-white/10 dark:bg-white/5 md:flex">
+        {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold ${tab === t.id ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "text-stone-600 hover:bg-white hover:text-brand-700 dark:text-stone-300 dark:hover:bg-white/10"}`}>{t.icon}{t.label}</button>)}
       </nav>
 
       {(uploads.length > 0 || genLabel) && (
@@ -277,7 +277,7 @@ export default function Home() {
           {genLabel && <p className="flex items-center gap-2 font-semibold text-brand-800 dark:text-brand-200"><RefreshCw size={15} className="animate-spin" />{genLabel}</p>}
         </div>)}
 
-      <main className="print-area mt-3">
+      <main key={tab + selNb} className="print-area mt-3 animate-fade-up">
         {tab === "sources" && (
           <SourcesTab
             notebooks={data.notebooks} selNb={selNb} sources={nbSources}
@@ -290,10 +290,10 @@ export default function Home() {
         {tab === "tutor" && (
           <div className="space-y-3">
             <div className="no-print flex flex-wrap items-center gap-2">
-              <div className="flex flex-wrap gap-1.5">{tutorModes.map((m) => <button key={m.id} onClick={() => setTutorMode(m.id)} className={`rounded-full px-3 py-1.5 text-sm font-bold ${tutorMode === m.id ? "bg-brand-600 text-white" : "bg-white dark:bg-stone-900"}`}>{m.label}</button>)}</div>
+              <div className="flex flex-wrap gap-1.5">{tutorModes.map((m) => <button key={m.id} onClick={() => setTutorMode(m.id)} className={`rounded-full px-3 py-1.5 text-sm font-bold ${tutorMode === m.id ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "bg-white/80 shadow-sm backdrop-blur dark:bg-white/5"}`}>{m.label}</button>)}</div>
               <div className="ml-auto flex overflow-hidden rounded-full border border-stone-300 text-xs font-bold dark:border-stone-700">
-                <button onClick={() => setLevel("simple")} className={`px-2.5 py-1.5 ${level === "simple" ? "bg-brand-600 text-white" : ""}`}>Explain simply</button>
-                <button onClick={() => setLevel("deep")} className={`px-2.5 py-1.5 ${level === "deep" ? "bg-brand-600 text-white" : ""}`}>Deep dive</button>
+                <button onClick={() => setLevel("simple")} className={`px-2.5 py-1.5 ${level === "simple" ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : ""}`}>Explain simply</button>
+                <button onClick={() => setLevel("deep")} className={`px-2.5 py-1.5 ${level === "deep" ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : ""}`}>Deep dive</button>
               </div>
             </div>
             {!selNb || nbSources.length === 0 ? (
@@ -315,18 +315,18 @@ export default function Home() {
       </main>
 
       <footer className="no-print mt-10 text-center text-[11px] leading-relaxed text-stone-400">
-        Khotwa Med is a study aid built from YOUR uploaded PDFs — not for diagnosis or treatment decisions. Always verify doses &amp; protocols against current guidelines. · <span dir="auto">اتعلم خطوة خطوة</span><br />v1.3 · PDF + PowerPoint (.pptx / .ppt) ready — if you still see the old “not a PDF” message, hard-refresh the page (close & reopen this tab)
+        Khotwa Med is a study aid built from YOUR uploaded PDFs — not for diagnosis or treatment decisions. Always verify doses &amp; protocols against current guidelines. · <span dir="auto">اتعلم خطوة خطوة</span><br />v1.4 · UI refresh — PDF + PowerPoint ready
       </footer>
 
       {/* Mobile bottom tabs */}
-      <nav className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-stone-800 dark:bg-stone-900/95 md:hidden">
-        <div className="mx-auto flex max-w-3xl justify-around">
+      <nav className="no-print fixed inset-x-3 bottom-3 z-40 mx-auto max-w-md rounded-[1.8rem] border border-stone-200/90 bg-white/85 pb-[env(safe-area-inset-bottom)] shadow-lift backdrop-blur-xl dark:border-white/10 dark:bg-[#0d1713]/85 md:hidden">
+        <div className="flex justify-around px-2 py-1.5">
           {tabs.map((t) => (
-            <button key={t.id} onClick={() => setTab(t.id)} className={`flex flex-col items-center gap-0.5 px-3 py-2 text-[11px] font-bold ${tab === t.id ? "text-brand-700 dark:text-brand-300" : "text-stone-500"}`}>{t.icon}{t.label}</button>))}
+            <button key={t.id} onClick={() => setTab(t.id)} className={`flex min-w-[4.3rem] flex-col items-center gap-0.5 rounded-2xl px-3 py-2 text-[11px] font-bold transition active:scale-95 ${tab === t.id ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "text-stone-500 dark:text-stone-400"}`}>{t.icon}{t.label}</button>))}
         </div>
       </nav>
 
-      {toast && <div className="no-print fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md rounded-2xl bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-xl dark:bg-white dark:text-stone-900 md:bottom-6">{toast}</div>}
+      {toast && <div className="no-print fixed inset-x-3 bottom-28 z-50 mx-auto max-w-md rounded-full bg-stone-900/95 px-5 py-3 text-sm font-medium text-white shadow-lift backdrop-blur md:bottom-8 dark:bg-white dark:text-stone-900 md:bottom-6">{toast}</div>}
     </div>
   );
 }
@@ -342,21 +342,21 @@ function AuthScreen({ onLogin, onRegister, onQuick, supa }: { onLogin: (e: strin
     catch (x) { setErr(x instanceof Error ? x.message : "Something went wrong."); }
     setBusy(false);
   };
-  const inputCls = "w-full rounded-xl border border-stone-300 bg-transparent px-3 py-2.5 text-sm outline-none focus:border-brand-500 dark:border-stone-700";
+  const inputCls = "w-full rounded-2xl border border-stone-300/90 bg-white/60 px-3.5 py-3 text-sm shadow-inner outline-none transition focus:border-brand-500 dark:border-white/15 dark:bg-white/5";
   return (
-    <div className="mx-auto min-h-screen w-full max-w-3xl px-4 py-6">
-      <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-500 p-6 text-white shadow-lg sm:p-8">
-        <p className="text-3xl">🎓</p>
+    <div className="mx-auto min-h-screen w-full max-w-4xl px-4 py-6 animate-fade-up">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-800 via-brand-600 to-emerald-600 p-6 text-white shadow-lift sm:p-8"><span className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-white/15 blur-2xl" /><span className="pointer-events-none absolute -bottom-28 -left-10 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" />
+        <p className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-2xl ring-1 ring-white/30 backdrop-blur">🎓</p>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">Khotwa Med <span dir="auto">خطوة</span></h1>
         <p className="mt-1 max-w-md text-brand-50">Upload your PT / Medicine lecture PDF → get a study guide with page citations → learn with an AI tutor, quizzes, flashcards &amp; exam practice. Made for students in Egypt, on your phone.</p>
         <div className="mt-4 flex flex-wrap gap-1.5 text-xs font-bold">
-          {["📄 PDF → guide", "💬 Chat with citations", "🃏 Spaced repetition", "⏱️ Timed exams", "🇪🇬 Egyptian Arabic hints"].map((f) => <span key={f} className="rounded-full bg-white/20 px-2.5 py-1">{f}</span>)}
+          {["📄 PDF → guide", "💬 Chat with citations", "🃏 Spaced repetition", "⏱️ Timed exams", "🇪🇬 Egyptian Arabic hints"].map((f) => <span key={f} className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25 backdrop-blur">{f}</span>)}
         </div>
       </div>
-      <form onSubmit={submit} className={`${card} mt-4 space-y-3`}>
-        <div className="flex overflow-hidden rounded-xl border border-stone-300 text-sm font-bold dark:border-stone-700">
-          <button type="button" onClick={() => setMode("login")} className={`flex-1 py-2.5 ${mode === "login" ? "bg-brand-600 text-white" : ""}`}>Log in</button>
-          <button type="button" onClick={() => setMode("register")} className={`flex-1 py-2.5 ${mode === "register" ? "bg-brand-600 text-white" : ""}`}>Sign up</button>
+      <form onSubmit={submit} className={`${card} mt-5 space-y-3.5 shadow-lift`}>
+        <div className="flex gap-1 rounded-2xl border border-stone-200 bg-stone-100/80 p-1 text-sm font-bold dark:border-white/10 dark:bg-white/5">
+          <button type="button" onClick={() => setMode("login")} className={`flex-1 rounded-xl py-2.5 transition ${mode === "login" ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "text-stone-500 dark:text-stone-400"}`}>Log in</button>
+          <button type="button" onClick={() => setMode("register")} className={`flex-1 rounded-xl py-2.5 transition ${mode === "register" ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "text-stone-500 dark:text-stone-400"}`}>Sign up</button>
         </div>
         {mode === "register" && <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your name" className={inputCls} autoComplete="name" />}
         <input value={email} onChange={(e) => setEmail(e.target.value)} required type="email" placeholder="Email" className={inputCls} autoComplete="email" />
@@ -405,7 +405,7 @@ function SourcesTab({ notebooks, selNb, sources, onCreate, onDeleteNb, onFiles, 
         <label
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); onFiles([...e.dataTransfer.files]); }}
-          className={`mt-3 flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-dashed px-4 py-7 text-center transition ${drag ? "border-brand-600 bg-brand-50 dark:bg-brand-950" : "border-stone-300 dark:border-stone-700"}`}>
+          className={`mt-3 flex cursor-pointer flex-col items-center gap-1.5 rounded-[1.8rem] border-2 border-dashed px-4 py-8 text-center transition active:scale-[.99] ${drag ? "border-brand-600 bg-brand-100/70 dark:bg-brand-950" : "border-brand-300/80 bg-gradient-to-b from-brand-50/90 to-transparent hover:border-brand-500 dark:border-brand-900 dark:from-brand-950/50"}`}>
           <Upload size={26} className="text-brand-600" />
           <span className="font-bold">Tap to choose a PDF or PowerPoint (.pptx), or drop it here</span>
           <span className="text-xs text-stone-400">Max {MAX_MB} MB per file · .pdf or .pptx (slides become pages) · legacy .ppt also accepted (text recovered automatically)<br />Text is extracted in your browser page-by-page / slide-by-slide — nothing is uploaded in Demo Mode.</span>
@@ -471,8 +471,8 @@ function GuideTab({ guides, guideIdx, setGuideIdx, hasNotebook, goSources }: { g
       </div>
 
       {g.sections.map((s, i) => (
-        <article key={s.id} id={`sec-${i}`} className={`${card} scroll-mt-24`}>
-          <h3 className="text-lg font-bold">{s.title} {s.pages.map((p) => <PageBadge key={p} p={p} />)}</h3>
+        <article key={s.id} id={`sec-${i}`} className={`${card} scroll-mt-24 border-l-4 border-l-brand-500 dark:border-l-brand-400`}>
+          <h3 className="text-xl font-extrabold tracking-tight">{s.title} {s.pages.map((p) => <PageBadge key={p} p={p} />)}</h3>
           {s.simple && <p className="mt-2 whitespace-pre-line leading-relaxed"><span className="font-semibold text-brand-700 dark:text-brand-300">In simple English: </span>{s.simple}</p>}
           <p className="mt-1.5 text-sm font-medium text-stone-500">{s.term}</p>
           {s.arabic && <p className="mt-2 flex gap-2 rounded-xl bg-sand-50 p-3 text-sm leading-relaxed dark:bg-stone-800" dir="auto"><Languages size={16} className="mt-0.5 shrink-0 text-brand-600" /> <span>{s.arabic}</span></p>}
@@ -495,7 +495,7 @@ function GuideTab({ guides, guideIdx, setGuideIdx, hasNotebook, goSources }: { g
         </article>))}
 
       {g.highYield.length > 0 && (
-        <div className="rounded-2xl border-2 border-brand-600 bg-brand-50 p-4 dark:bg-brand-950">
+        <div className="rounded-[1.8rem] border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-sand-50 p-5 shadow-soft dark:border-brand-800 dark:from-brand-950 dark:via-[#101a16] dark:to-[#101a16]">
           <h3 className="flex items-center gap-1.5 font-bold"><Lightbulb size={17} className="text-brand-700 dark:text-brand-300" /> High-yield summary — read this the night before</h3>
           <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">{g.highYield.map((h, i) => <li key={i}>{h}</li>)}</ul>
         </div>)}
@@ -526,7 +526,7 @@ function ProgressTab({ data, selNb, stats, weak, guide, due, onRevise, onQuizWea
   const totalCards = data.flashcards.filter((c) => c.notebookId === selNb).length;
   const nextTopic = weak[0] || guide?.revisionPriorities[0]?.topic;
   const stat = (label: string, v: string | number, icon: React.ReactNode) => (
-    <div className={`${card} flex items-center gap-3`}><span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">{icon}</span><div><p className="text-lg font-extrabold leading-none">{v}</p><p className="mt-0.5 text-xs text-stone-400">{label}</p></div></div>);
+    <div className={`${card} flex items-center gap-3`}><span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-glow">{icon}</span><div><p className="text-lg font-extrabold leading-none">{v}</p><p className="mt-0.5 text-xs text-stone-400">{label}</p></div></div>);
   return (
     <div className="space-y-3">
       <h2 className="text-lg font-extrabold">{nb ? `${nb.title} — your progress` : "Your progress"}</h2>
@@ -536,7 +536,7 @@ function ProgressTab({ data, selNb, stats, weak, guide, due, onRevise, onQuizWea
         {stat("Flashcards due now", due, <Layers size={19} />)}
         {stat("Cards mastered", `${mastered}/${totalCards}`, <Brain size={19} />)}
       </div>
-      <div className="rounded-2xl border-2 border-brand-600 bg-brand-50 p-4 dark:bg-brand-950">
+      <div className="rounded-[1.8rem] border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-sand-50 p-5 shadow-soft dark:border-brand-800 dark:from-brand-950 dark:via-[#101a16] dark:to-[#101a16]">
         <h3 className="flex items-center gap-1.5 font-bold"><Sparkles size={17} className="text-brand-700 dark:text-brand-300" /> Revise next</h3>
         {due > 0 ? <p className="mt-1 text-sm">You have <b>{due} flashcards</b> due today — 10 minutes now beats re-reading for an hour later (spaced repetition).</p>
           : nextTopic ? <p className="mt-1 text-sm">Your weakest recent topic is <b>“{nextTopic}”</b>. A short quiz on it will show exactly what to fix.</p>

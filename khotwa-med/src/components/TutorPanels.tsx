@@ -5,11 +5,11 @@ import type { Chunk, ChatMsg, Flashcard, Question } from "@/lib/types";
 import { answerChatDemo, makeQuestions, retrieve } from "@/lib/demoAI";
 import { schedule, isDue } from "@/lib/srs";
 
-export const btn = "inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 active:scale-[.98] disabled:opacity-50";
-export const btnGhost = "inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-3.5 py-2 text-sm font-semibold hover:bg-stone-100 active:scale-[.98] dark:border-stone-700 dark:hover:bg-stone-800 disabled:opacity-50";
-export const card = "rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900";
+export const btn = "inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-b from-brand-500 to-brand-700 px-4 py-2.5 text-sm font-bold text-white shadow-glow ring-1 ring-white/20 transition hover:brightness-110 active:scale-[.98] disabled:pointer-events-none disabled:opacity-50";
+export const btnGhost = "inline-flex items-center justify-center gap-1.5 rounded-2xl border border-stone-300/90 bg-white/70 px-4 py-2.5 text-sm font-bold text-stone-700 shadow-sm backdrop-blur transition hover:border-brand-400 hover:text-brand-700 active:scale-[.98] dark:border-white/15 dark:bg-white/5 dark:text-stone-200 dark:hover:bg-white/10 disabled:pointer-events-none disabled:opacity-50";
+export const card = "rounded-[1.6rem] border border-stone-200/90 bg-white/95 p-4 shadow-soft backdrop-blur dark:border-white/10 dark:bg-[#101a16]/95 sm:p-5";
 export const PageBadge = ({ p }: { p: number }) => (
-  <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">p.{p}</span>
+  <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded-full bg-gradient-to-b from-brand-50 to-brand-100 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-brand-700 ring-1 ring-brand-200/70 dark:from-brand-950 dark:to-brand-900 dark:text-brand-300 dark:ring-brand-800">p.{p}</span>
 );
 const shuffle = <T,>(a: T[]) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 
@@ -29,7 +29,7 @@ export function PracticeQuestion({ q, onGraded }: { q: Question; onGraded: (ok: 
       {q.type !== "short" && q.options && (
         <div className="grid gap-2">
           {q.options.map((o) => (
-            <button key={o} onClick={() => pick(o)} className={`rounded-xl border-2 px-3 py-2.5 text-left text-sm font-medium transition ${optCls(o)}`}>{o}</button>
+            <button key={o} onClick={() => pick(o)} className={`rounded-2xl border-2 px-3.5 py-3 text-left text-sm font-semibold shadow-sm transition active:scale-[.99] ${optCls(o)}`}>{o}</button>
           ))}
         </div>
       )}
@@ -122,7 +122,7 @@ export function TeachPanel({ sections, questions, chunks, level, onAttempt }: {
       </select>
       <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
         {["1 · Learn it", "2 · Explain back", "3 · Recall ×5", "4 · Clinical case"].map((s, i) => (
-          <span key={s} className={`rounded-full px-2.5 py-1 ${stage === i ? "bg-brand-600 text-white" : stage > i ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" : "bg-stone-200 text-stone-600 dark:bg-stone-800 dark:text-stone-400"}`}>{s}</span>))}
+          <span key={s} className={`rounded-full px-2.5 py-1 ${stage === i ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : stage > i ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" : "bg-stone-200 text-stone-600 dark:bg-stone-800 dark:text-stone-400"}`}>{s}</span>))}
       </div>
       {stage === 0 && (
         <div className={card}>
@@ -186,7 +186,7 @@ export function FlashPanel({ cards, onGrade }: { cards: Flashcard[]; onGrade: (c
         <span className="rounded-full bg-stone-200 px-3 py-1 dark:bg-stone-800">{cards.filter((x) => x.reps >= 3).length} mastered</span>
         <button onClick={exportCsv} className="ml-auto inline-flex items-center gap-1 rounded-full bg-stone-900 px-3 py-1 text-white dark:bg-white dark:text-stone-900"><Download size={13} /> Export CSV</button>
       </div>
-      <button onClick={() => setFlip(!flip)} className={`${card} flex min-h-[180px] w-full flex-col items-center justify-center text-center transition active:scale-[.99]`}>
+      <button onClick={() => setFlip(!flip)} className={`${card} flex min-h-[210px] w-full flex-col items-center justify-center border-2 border-brand-100 text-center shadow-lift transition hover:border-brand-300 active:scale-[.99] dark:border-brand-900 dark:hover:border-brand-700`}>
         <span className="text-[10px] font-bold uppercase tracking-widest text-brand-600">{flip ? "Answer" : "Question — tap to flip"} · {c.topic}<PageBadge p={c.page} /></span>
         <span className="mt-3 whitespace-pre-line text-base font-medium leading-relaxed">{flip ? c.back : c.front}</span>
       </button>
@@ -228,9 +228,9 @@ export function ExamPanel({ questions, onAttempt }: { questions: Question[]; onA
       <h3 className="flex items-center gap-2 font-bold"><Timer size={18} className="text-brand-600" /> Exam settings</h3>
       <p className="mt-1 text-sm text-stone-500">Timed, scored, no feedback until the end — just like the real exam. {pool.length} questions available from your PDF.</p>
       <label className="mt-4 block text-sm font-semibold">Questions</label>
-      <div className="mt-1 flex gap-2">{[5, 10, 15, 20].filter((n) => n <= pool.length).map((n) => <button key={n} onClick={() => { setCount(n); setMins(n); }} className={`rounded-xl px-4 py-2 text-sm font-bold ${count === n ? "bg-brand-600 text-white" : "bg-stone-200 dark:bg-stone-800"}`}>{n}</button>)}</div>
+      <div className="mt-1 flex gap-2">{[5, 10, 15, 20].filter((n) => n <= pool.length).map((n) => <button key={n} onClick={() => { setCount(n); setMins(n); }} className={`rounded-xl px-4 py-2 text-sm font-bold ${count === n ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "bg-white/80 shadow-sm dark:bg-white/5"}`}>{n}</button>)}</div>
       <label className="mt-4 block text-sm font-semibold">Time (minutes)</label>
-      <div className="mt-1 flex gap-2">{[5, 10, 20, 30].map((n) => <button key={n} onClick={() => setMins(n)} className={`rounded-xl px-4 py-2 text-sm font-bold ${mins === n ? "bg-brand-600 text-white" : "bg-stone-200 dark:bg-stone-800"}`}>{n}</button>)}</div>
+      <div className="mt-1 flex gap-2">{[5, 10, 20, 30].map((n) => <button key={n} onClick={() => setMins(n)} className={`rounded-xl px-4 py-2 text-sm font-bold ${mins === n ? "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "bg-white/80 shadow-sm dark:bg-white/5"}`}>{n}</button>)}</div>
       <button className={`${btn} mt-5 w-full justify-center`} onClick={() => { const sel = shuffle(pool).slice(0, Math.min(count, pool.length)); setQs(sel); setAnswers({}); setCur(0); setLeft(mins * 60); doneRef.current = false; setPhase("run"); }}>Start exam</button>
     </div>);
   if (phase === "done") return (
@@ -303,7 +303,7 @@ export function ChatPanel({ chunks, level, onUsage }: { chunks: Chunk[]; level: 
         {msgs.length === 0 && <div className={`${card} text-center text-sm text-stone-500`}><Sparkles className="mx-auto mb-1 text-brand-600" size={20} />Ask anything about <b>your uploaded lectures</b>. Answers come from your PDF with page numbers — if it's not in the PDF, Khotwa will say so instead of guessing.</div>}
         {msgs.map((m, i) => (
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[92%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-md bg-brand-600 text-white" : "rounded-bl-md bg-white shadow-sm dark:bg-stone-900"}`}>
+            <div className={`max-w-[92%] whitespace-pre-line rounded-[1.4rem] px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-2xl bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-glow" : "rounded-bl-2xl bg-white shadow-soft dark:bg-white/[0.06]"}`}>
               {m.content}
               {m.pages && m.pages.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{m.pages.map((p) => <span key={p} className="rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">source p.{p}</span>)}</div>}
             </div>
