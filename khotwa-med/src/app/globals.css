@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-stone-50 text-stone-900 antialiased dark:bg-[#0b1512] dark:text-stone-100; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { @apply rounded bg-stone-300 dark:bg-stone-700; }
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-area { position: static !important; overflow: visible !important; }
+}
